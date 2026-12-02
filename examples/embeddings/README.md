@@ -61,12 +61,12 @@ Performs natural language semantic search by automatically embedding the query a
 
 All operations use the Railway HuggingFace service via these endpoints:
 
-- `POST /api/v1/embeddings/generate` - Generate embeddings
-- `POST /api/v1/embeddings/embed-and-store` - Embed and store in one step
-- `POST /api/v1/embeddings/semantic-search` - Text-based semantic search
-- `GET /api/v1/embeddings/models` - List available models
-- `GET /api/v1/embeddings/health` - Check service health
-- `GET /api/v1/embeddings/usage` - Get usage statistics
+- `POST /api/v1/public/embeddings/generate` - Generate embeddings
+- `POST /api/v1/public/embeddings/embed-and-store` - Embed and store in one step
+- `POST /api/v1/public/embeddings/semantic-search` - Text-based semantic search
+- `GET /api/v1/public/embeddings/models` - List available models
+- `GET /api/v1/public/embeddings/health` - Check service health
+- `GET /api/v1/public/embeddings/usage` - Get usage statistics
 
 ## Example Output
 

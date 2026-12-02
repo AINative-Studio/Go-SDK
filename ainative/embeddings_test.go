@@ -15,7 +15,7 @@ import (
 // TestGenerate_Success tests successful embedding generation
 func TestGenerate_Success(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		assert.Equal(t, "/api/v1/embeddings/generate", r.URL.Path)
+		assert.Equal(t, "/api/v1/public/embeddings/generate", r.URL.Path)
 		assert.Equal(t, "POST", r.Method)
 
 		var req GenerateRequest
@@ -214,7 +214,7 @@ func TestGenerate_MultipleTexts(t *testing.T) {
 // TestEmbedAndStore_Success tests successful embed and store operation
 func TestEmbedAndStore_Success(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		assert.Equal(t, "/api/v1/embeddings/embed-and-store", r.URL.Path)
+		assert.Equal(t, "/api/v1/public/embeddings/embed-and-store", r.URL.Path)
 		assert.Equal(t, "POST", r.Method)
 
 		var req EmbedAndStoreRequest
@@ -331,7 +331,7 @@ func TestEmbedAndStore_MetadataMismatch(t *testing.T) {
 // TestSemanticSearch_Success tests successful semantic search
 func TestSemanticSearch_Success(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		assert.Equal(t, "/api/v1/embeddings/semantic-search", r.URL.Path)
+		assert.Equal(t, "/api/v1/public/embeddings/semantic-search", r.URL.Path)
 		assert.Equal(t, "POST", r.Method)
 
 		var req SemanticSearchRequest
@@ -511,7 +511,7 @@ func TestSemanticSearch_InvalidThreshold(t *testing.T) {
 // TestListModels_Success tests successful model listing
 func TestListModels_Success(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		assert.Equal(t, "/api/v1/embeddings/models", r.URL.Path)
+		assert.Equal(t, "/api/v1/public/embeddings/models", r.URL.Path)
 		assert.Equal(t, "GET", r.Method)
 
 		models := []EmbeddingModel{
@@ -567,7 +567,7 @@ func TestListModels_Success(t *testing.T) {
 // TestHealthCheck_Success tests successful health check
 func TestHealthCheck_Success(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		assert.Equal(t, "/api/v1/embeddings/health", r.URL.Path)
+		assert.Equal(t, "/api/v1/public/embeddings/health", r.URL.Path)
 		assert.Equal(t, "GET", r.Method)
 
 		response := HealthCheckResponse{
@@ -606,7 +606,7 @@ func TestHealthCheck_Success(t *testing.T) {
 // TestGetUsage_Success tests successful usage retrieval
 func TestGetUsage_Success(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		assert.Equal(t, "/api/v1/embeddings/usage", r.URL.Path)
+		assert.Equal(t, "/api/v1/public/embeddings/usage", r.URL.Path)
 		assert.Equal(t, "GET", r.Method)
 
 		response := UsageResponse{

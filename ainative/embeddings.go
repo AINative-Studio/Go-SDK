@@ -154,7 +154,7 @@ func (s *EmbeddingsService) Generate(ctx context.Context, texts []string, model 
 
 	var result GenerateResponse
 
-	err := s.client.makeRequest(ctx, "POST", "/api/v1/embeddings/generate", req, &result)
+	err := s.client.makeRequest(ctx, "POST", "/api/v1/public/embeddings/generate", req, &result)
 	if err != nil {
 		return nil, err
 	}
@@ -239,7 +239,7 @@ func (s *EmbeddingsService) EmbedAndStore(ctx context.Context, projectID string,
 
 	var result EmbedAndStoreResponse
 
-	err := s.client.makeRequest(ctx, "POST", "/api/v1/embeddings/embed-and-store", req, &result)
+	err := s.client.makeRequest(ctx, "POST", "/api/v1/public/embeddings/embed-and-store", req, &result)
 	if err != nil {
 		return nil, err
 	}
@@ -330,7 +330,7 @@ func (s *EmbeddingsService) SemanticSearch(ctx context.Context, projectID, query
 
 	var result SemanticSearchResponse
 
-	err := s.client.makeRequest(ctx, "POST", "/api/v1/embeddings/semantic-search", req, &result)
+	err := s.client.makeRequest(ctx, "POST", "/api/v1/public/embeddings/semantic-search", req, &result)
 	if err != nil {
 		return nil, err
 	}
@@ -362,7 +362,7 @@ func (s *EmbeddingsService) SemanticSearch(ctx context.Context, projectID, query
 func (s *EmbeddingsService) ListModels(ctx context.Context) ([]EmbeddingModel, error) {
 	var result []EmbeddingModel
 
-	err := s.client.makeRequest(ctx, "GET", "/api/v1/embeddings/models", nil, &result)
+	err := s.client.makeRequest(ctx, "GET", "/api/v1/public/embeddings/models", nil, &result)
 	if err != nil {
 		return nil, err
 	}
@@ -393,7 +393,7 @@ func (s *EmbeddingsService) ListModels(ctx context.Context) ([]EmbeddingModel, e
 func (s *EmbeddingsService) HealthCheck(ctx context.Context) (*HealthCheckResponse, error) {
 	var result HealthCheckResponse
 
-	err := s.client.makeRequest(ctx, "GET", "/api/v1/embeddings/health", nil, &result)
+	err := s.client.makeRequest(ctx, "GET", "/api/v1/public/embeddings/health", nil, &result)
 	if err != nil {
 		return nil, err
 	}
@@ -425,7 +425,7 @@ func (s *EmbeddingsService) HealthCheck(ctx context.Context) (*HealthCheckRespon
 func (s *EmbeddingsService) GetUsage(ctx context.Context) (*UsageResponse, error) {
 	var result UsageResponse
 
-	err := s.client.makeRequest(ctx, "GET", "/api/v1/embeddings/usage", nil, &result)
+	err := s.client.makeRequest(ctx, "GET", "/api/v1/public/embeddings/usage", nil, &result)
 	if err != nil {
 		return nil, err
 	}
